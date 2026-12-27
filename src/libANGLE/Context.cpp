@@ -3962,15 +3962,10 @@ void Context::beginTransformFeedback(PrimitiveMode primitiveMode)
 
 bool Context::hasActiveTransformFeedback(ShaderProgramID program) const
 {
-    // Note: transform feedback objects are private to context and so the map doesn't need locking
-    for (auto pair : UnsafeResourceMapIter(mTransformFeedbackMap))
-    {
-        if (pair.second != nullptr && pair.second->hasBoundProgram(program))
-        {
-            return true;
-        }
-    }
-    return false;
+    // Transform feedback objects are private to the context, but the program may be shared and be
+    // in use by transform feedback in another context.
+    const Program *programObject = getProgramNoResolveLink(program);
+    return programObject != nullptr && programObject->isUsedByTransformFeedback();
 }
 
 Extensions Context::generateSupportedExtensions() const
@@ -6989,7 +6984,7 @@ void Context::multiDrawArrays(PrimitiveMode mode,
                               const GLsizei *counts,
                               GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDraw(mode, counts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7005,7 +7000,7 @@ void Context::multiDrawArraysInstanced(PrimitiveMode mode,
                                        const GLsizei *instanceCounts,
                                        GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawInstanced(mode, counts, instanceCounts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7021,7 +7016,7 @@ void Context::multiDrawArraysIndirect(PrimitiveMode mode,
                                       GLsizei drawcount,
                                       GLsizei stride)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawIndirect(drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7039,7 +7034,7 @@ void Context::multiDrawElements(PrimitiveMode mode,
                                 const GLvoid *const *indices,
                                 GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDraw(mode, counts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7057,7 +7052,7 @@ void Context::multiDrawElementsInstanced(PrimitiveMode mode,
                                          const GLsizei *instanceCounts,
                                          GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawInstanced(mode, counts, instanceCounts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7074,7 +7069,7 @@ void Context::multiDrawElementsIndirect(PrimitiveMode mode,
                                         GLsizei drawcount,
                                         GLsizei stride)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawIndirect(drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7171,7 +7166,7 @@ void Context::multiDrawArraysInstancedBaseInstance(PrimitiveMode mode,
                                                    const GLuint *baseInstances,
                                                    GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawInstanced(mode, counts, instanceCounts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;
@@ -7201,7 +7196,7 @@ void Context::multiDrawElementsInstancedBaseVertexBaseInstance(PrimitiveMode mod
                                                                const GLuint *baseInstances,
                                                                GLsizei drawcount)
 {
-    if (noopMultiDraw(drawcount))
+    if (noopMultiDrawInstanced(mode, counts, instanceCounts, drawcount))
     {
         ANGLE_CONTEXT_TRY(mImplementation->handleNoopDrawEvent());
         return;

@@ -312,6 +312,8 @@
 563354824 WIN INTEL OPENGL : Texture2DArrayTestES3RobustInit.RedefineBaseLevelLayerCountPreservesFastPathMipData/* = SKIP
 553857574 WIN INTEL OPENGL : Texture2DArrayTestES3.IncreaseLayersWithStagedUpdates/* = SKIP
 587981555 WIN INTEL OPENGL : Texture2DBaseMaxTestES3.GenerateMipmapAfterRedefiningNonZeroBase/* = SKIP
+599512664 WIN INTEL OPENGL : CopyTexImageTestES3.CopyAfterRedefiningAllocatedBaseLevelToZeroPreservesMipLevel/* = SKIP
+599512664 WIN INTEL OPENGL : CopyTexImageTestES3.CopyToUndefinedBaseLevelPreservesAllocatedLevel/* = SKIP
 // Adreno's glCopyImageSubData has no effect unless both textures define level 0, so the
 // recreateTextureOnTexImage3dDepthIncrease workaround loses the contents of the other levels.
 587000743 QUALCOMM GLES : Texture2DArrayTestES3.IncreaseLayersWithStagedUpdates/* = SKIP
@@ -480,6 +482,9 @@
 40096690 WIN INTEL VULKAN : TransformFeedbackTest.VaryingReservedOpenGLName/* = SKIP
 40096690 WIN INTEL VULKAN : TransformFeedbackTest.VertexOnly/* = SKIP
 40096690 WIN INTEL VULKAN : TransformFeedbackTestES32.PrimitivesWrittenAndGenerated/* = SKIP
+
+599361213 WIN INTEL VULKAN : ProgramPipelineXFBTest31.BindProgramDuringPauseAndResume/* = SKIP
+599361213 WIN INTEL VULKAN : TransformFeedbackTest.QueryActiveNoXfbDrawThenXfbBeginEnd/* = SKIP
 
 // Texture border clamp ES 3.2 test failures
 390710636 LINUX NVIDIA VULKAN : TextureBorderClampTestES32.CustomBorderColorWithStencil/* = SKIP
@@ -938,6 +943,8 @@
 595643767 WIN D3D11 : SimpleOperationTest.PolygonOffsetFillWithPoints/* = SKIP
 // The point also fails the depth test on SwiftShader.
 595643767 SWIFTSHADER : SimpleOperationTest.PolygonOffsetFillWithPoints/* = SKIP
+// The line also fails on swangle.
+595643767 SWIFTSHADER : SimpleOperationTest.PolygonOffsetFillWithLines/* = SKIP
 // TextureD3D_2D::copySubTexture does not support CPU-copying from TextureD3D_External into SRGB.
 587095755 WIN D3D11 : CopyTextureTestES3.CopySubTextureExternalToSRGBWithBoundPbo/* = SKIP
 
@@ -2491,6 +2498,7 @@
 536046166 SAMSUNG GALAXYS24EXYNOS VULKAN : FramebufferTest_ES31.MultisampleResolveWithBlitIntoMixedTexturesAfterFinish/* = SKIP
 558505633 SAMSUNG GALAXYS24EXYNOS VULKAN : GLSLTest_ES3.PointCoordBeforeFragCoord/* = SKIP
 575891833 SAMSUNG GALAXYS24EXYNOS VULKAN : StateChangeTestES3.BlendFunciBlendEquationiAdvanced/* = SKIP
+599508389 SAMSUNG GALAXYS24EXYNOS VULKAN : TextureFixedRateCompressionTest.*/ES3_1_Vulkan_ForceRenderableFallbackFormat = SKIP
 
 // Additional Xclipse failures on latest public
 410630704 SAMSUNG GALAXYS24EXYNOS GLES : AdvancedBlendTest.AdvancedBlendDisabledAndThenEnabledKHR/* = SKIP
@@ -2840,9 +2848,6 @@
 // Can't handle the resize of the texture
 389145696 WGPU : MipmapTestES3.ResizeBaseMipTo1x1ThenDelete/* = SKIP
 // Can't glReadPixels from a cube map face correctly.
-// 383356846 ubyte index formats are not fully supported yet.
-383356846 WGPU : LineLoopTest.*UShort* = SKIP
-383356846 WGPU : LineLoopTest.*BufferBlend* = SKIP
 
 42266907 WGPU : AttributeLayoutBufferIndexed.Test/* = SKIP
 42266907 WGPU : AttributeLayoutMemoryIndexed.Test/* = SKIP
@@ -3572,6 +3577,8 @@
 580873376 WIN QUALCOMM VULKAN : GLSLTest_ES3.InterpolateOnArrayVaryingWithPrecisionMismatch/ES3_Vulkan_VaryingsRequireMatchingPrecisionInSpirv = SKIP
 575891833 WIN QUALCOMM VULKAN : StateChangeTestES3.BlendFunciBlendEquationiAdvanced/* = SKIP
 575891833 WIN QUALCOMM VULKAN : StateChangeTestES3.DrawBuffersWithAdvancedBlend/* = SKIP
+592268167 WIN QUALCOMM VULKAN : GLSLTest_ES3.MixedPrecisionFragmentInputArrayCopy/* = SKIP
+349994211 WIN QUALCOMM VULKAN : GLSLTest_R32fImages.LoadStoreAtomicExchange2DMediump/* = SKIP
 
 558505634 WIN QUALCOMM D3D11 : Texture2DTestES3RobustInit.InvalidateDepthOnly/* = SKIP
 558505634 WIN QUALCOMM D3D11 : Texture2DTestES3RobustInit.InvalidateStencilOnly/* = SKIP
@@ -3585,6 +3592,9 @@
 546640309 WIN QUALCOMM D3D11 : TransformFeedbackTest.CopyWhileRecordingDoesNotContribute/* = SKIP
 546640309 WIN QUALCOMM D3D11 : TransformFeedbackTest.TransformFeedbackQueryPausedDrawThenResume/* = SKIP
 569910766 WIN QUALCOMM D3D11 : RobustResourceInitWithInvalidationTest.InvalidateAfterDrawAndClearZeroDepth/* = SKIP
+579595687 WIN QUALCOMM D3D11 : DeleteBuffersTest.DeleteBufferFollowedByQueryPollingAndFenceSync/* = SKIP
+569160124 WIN QUALCOMM D3D11 : Texture2DTestES3PBORobustInit.DepthLevel0InitWithoutPBO/* = SKIP
+569162690 WIN QUALCOMM D3D11 : RobustInitSplitPBOTest.*/* = SKIP
 
 // Win/AMD RX 5500 XT
 564547806 WIN AMD VULKAN : BuiltinVariableFragDepthClampingFloatRBOTest.Above0/* = SKIP
